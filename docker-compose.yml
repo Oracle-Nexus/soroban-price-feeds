@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  node-publisher:
+    build:
+      context: ./packages/node-publisher
+    environment:
+      - NODE_ENV=development
+      - SOROBAN_RPC_URL=https://soroban-testnet.stellar.org
+    restart: unless-stopped
+
+  explorer-ui:
+    build:
+      context: ./packages/explorer-ui
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_NETWORK=testnet
